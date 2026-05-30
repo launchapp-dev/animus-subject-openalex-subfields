@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-subfields"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex subfields subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-subfields"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.subfield/list",
+  "openalex.subfield/get",
+  "openalex.subfield/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.subfield"]
+
+[[env]]
+key = "OPENALEX_SUBFIELD_SEARCH"
+description = "Optional OpenAlex subfield search query. Defaults to Health Informatics."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_SUBFIELD_FILTER"
+description = "Optional OpenAlex subfields filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_SUBFIELD_SORT"
+description = "Optional OpenAlex subfields sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_SUBFIELD_LOCAL_QUERY"
+description = "Optional local text query applied to subfields after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_SUBFIELD_LIMIT"
+description = "Optional maximum subfield count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
